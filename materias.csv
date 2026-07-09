@@ -1,0 +1,31 @@
+Materia,Semestre,Horarios,Gestion
+ALGEBRA I,1,Lunes 17:15 | Martes 15:45 | Miercoles 14:15,Ambas
+CALCULO I,1,Lunes 9:45| Martes 18:45 | Viernes 17:15,Ambas
+COMPUTACION I,1,Miercoles 18:45 | Viernes 12:45 | Sabado 8:15,Ambas
+GEOMETRIA,1,Lunes 6:45 | Miercoles 8:15 | Jueves 8:15,Ambas
+INGLES I,1,Martes 9:45 | Jueves 11:15,Ambas
+AlGEBRA LINEAL,2,Lunes 17:15 | Martes 17:15 | Jueves 18:45,Ambas
+CALCULO II,2,Miercoles 14:15 | Viernes 9:45,Ambas
+ESTRUCTURAS DISCRETAS,2,Lunes 15:45 | Miercoles 15:45 | Jueves 8:15,Ambas
+INGLES II,2,Martes 9:45 | Viernes 8:15,Ambas
+COMPUTACION II,2,Martes 11:15 | Miercoles 11:15,Ambas
+ANALISIS I,3,Lunes 18:45 | Viernes 18:45 | Sabado 9:45,Ambas
+FISICA I,3,Lunes 9:45 | Martes 9:45 | jueves 6:45,Ambas
+GEOMETRIA I,3,Lunes 6:45 | Martes 12:45 | Miercoles 6:45,I
+PROBABILIDAD Y ESTADISTICA I,3,Lunes 11:15 | Martes 15:45 | Viernes 9:45,Ambas
+TEORIA AXIOMATICA DE CONJUNTOS,3,Lunes 8:15 | Miercoles 8:15 | Jueves 8:15,Ambas
+ALGEBRA LINEAL AVANZADA,4,Martes 9:45 | Miercoles 15:45 | Jueves 9:45,II
+ANALISIS II,4,Lunes 15:45 | Martes 15:45 | Miercoles 15:45,II
+FISICA II,4,Martes 9:45 | Miercoles 8:15 | Viernes 8:15,Ambas
+GEOMETRIA II,4,Lunes 6:45 | Martes 12:45 | Miercoles 6:45,II
+PROBABILIDAD Y ESTADISTICA II,4,Lunes 9:45 | Jueves 15:45,Ambas
+ALGEBRA ABSTRACTA I,5,Miercoles 9:45 | Jueves 8:15 | Viernes 9:45,I
+ANALISIS III,5,Martes 9:45 | Miercoles 15:45 | Jueves 9:45,I
+ANALISIS NUMERICO I,5,Lunes 8:15 | Martes 11:15 | Miercoles 8:15,I
+GEOMETRIA III,5,Lunes 9:45 | Martes 8:15 | Viernes 8:15,I
+ALGEBRA ABSTRACTA II,6,Martes 9:45 | Miercoles 9:45 | Jueves 8:15,II 
+Analisis IV,6,Lunes 18:45 | Viernes 18:45 | Sabado 8:15,II
+ANALISIS NUMERICO II,6,Lunes 8:15 | Martes 11:15 | Miercoles 8:15,II
+GEOMETRIA IV,6,Lunes 9:45 | Martes 8:15 | Jueves 9:45,II
+ALGEBRA ABSTRACTA III,7,Lunes 9:45 | Viernes 9:45,II
+ANALISIS FUNCIONAL,7, Martes 17:15 | Miercoles 17:15 | Viernes 17:15,Ambas

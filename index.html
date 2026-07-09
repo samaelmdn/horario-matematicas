@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios UMSS - Matemáticas</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { display: flex; height: 100vh; background-color: #f8f9fa; }
+        
+        /* Barra lateral */
+        .sidebar { width: 320px; background-color: #ffffff; padding: 20px; display: flex; flex-direction: column; border-right: 1px solid #dee2e6; box-shadow: 2px 0 5px rgba(0,0,0,0.05); z-index: 10; }
+        .sidebar h2 { font-size: 16px; margin-bottom: 15px; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+        
+        /* Controles de Gestión */
+        .filtros-gestion { background: #f1f3f5; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 13px; display: flex; justify-content: space-between; border: 1px solid #e9ecef; }
+        .filtros-gestion label { cursor: pointer; display: flex; align-items: center; color: #495057; font-weight: 500; }
+        .filtros-gestion input { margin-right: 5px; }
+
+        .lista-scroll { overflow-y: auto; flex-grow: 1; padding-right: 5px; }
+        
+        .semestre-title { font-size: 13px; color: #7f8c8d; margin-top: 10px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .materia-group { margin-bottom: 8px; background: #f8f9fa; padding: 8px 12px; border-radius: 6px; transition: all 0.2s; border: 1px solid #e9ecef; }
+        .materia-group:hover { background: #e9ecef; }
+        .grupo-label { display: flex; align-items: center; font-size: 12px; cursor: pointer; font-weight: 500; color: #34495e; }
+        .grupo-label input { margin-right: 10px; cursor: pointer; }
+
+        /* Calendario */
+        .main-content { flex-grow: 1; padding: 20px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        th, td { border: 1px solid #e9ecef; text-align: center; height: 60px; vertical-align: middle; padding: 4px; table-layout: fixed; overflow: hidden; }
+        th { background-color: #34495e; color: white; font-size: 13px; height: 40px; font-weight: 600; }
+        .hora { background-color: #f8f9fa; font-weight: bold; color: #495057; width: 90px; font-size: 12px; }
+
+        /* Bloques de clases */
+        .clase-bloque { border-radius: 6px; padding: 6px; font-size: 11px; font-weight: 600; height: 100%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #1a1a1a; animation: fadeIn 0.3s ease-in-out; text-align: center; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Horario ☕</h2>
+        
+        <div class="filtros-gestion">
+            <label><input type="radio" name="filtroGestion" value="I" onchange="aplicarFiltro()"> Gest I</label>
+            <label><input type="radio" name="filtroGestion" value="II" onchange="aplicarFiltro()" checked> Gest II</label>
+            <label><input type="radio" name="filtroGestion" value="Todo" onchange="aplicarFiltro()"> Todo</label>
+        </div>
+
+        <div id="sidebar-materias" class="lista-scroll"></div>
+    </div>
+
+    <div class="main-content">
+        <table id="horario-tabla">
+            <thead>
+                <tr>
+                    <th class="hora">Hora</th>
+                    <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-horarios">
+                <tr data-hora="06:45"><td class="hora">06:45 - 08:15</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="08:15"><td class="hora">08:15 - 09:45</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="09:45"><td class="hora">09:45 - 11:15</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="11:15"><td class="hora">11:15 - 12:45</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="12:45"><td class="hora">12:45 - 14:15</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="14:15"><td class="hora">14:15 - 15:45</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="15:45"><td class="hora">15:45 - 17:15</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="17:15"><td class="hora">17:15 - 18:45</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="18:45"><td class="hora">18:45 - 20:15</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-hora="20:15"><td class="hora">20:15 - 21:45</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let materias = [];
+        const diasIndex = { "Lunes": 1, "Martes": 2, "Miercoles": 3, "Miércoles": 3, "Jueves": 4, "Viernes": 5, "Sabado": 6, "Sábado": 6 };
+        
+        const paletas = {
+            1: ['#bbdefb', '#90caf9', '#64b5f6', '#42a5f5', '#80deea', '#b2ebf2', '#81d4fa'],
+            2: ['#ffe082', '#ffcc80', '#ffb74d', '#ffab91', '#ff8a65', '#ffccbc', '#f8bbd0'],
+            0: ['#c5e1a5', '#aed581', '#dce775', '#a5d6a7', '#81c784', '#e6ee9c', '#bcaaa4']
+        };
+        let contadoresColor = { 0: 0, 1: 0, 2: 0 };
+
+        function normalizarHora(horaStr) {
+            if (horaStr.length === 4 && horaStr.includes(':')) return '0' + horaStr;
+            return horaStr;
+        }
+
+        fetch('materias.csv')
+            .then(response => response.text())
+            .then(data => procesarCSV(data))
+            .catch(err => alert("Error cargando el CSV. ¡Asegúrate de tener Live Server encendido!"));
+
+        function procesarCSV(texto) {
+            const lineas = texto.split('\n');
+            
+            for (let i = 1; i < lineas.length; i++) {
+                if (!lineas[i].trim()) continue;
+                
+                const columnas = lineas[i].split(',');
+                // Ahora validamos que al menos existan las 3 columnas principales
+                if (columnas.length < 3) continue;
+
+                const nombreMat = columnas[0].trim();
+                const semestreMat = parseInt(columnas[1].trim());
+                const horariosRaw = columnas[2].trim();
+                
+                // Leemos la 4ta columna (Gestión). Si dejaste alguna vacía, por defecto será "Ambas"
+                let gestionMat = "Ambas";
+                if (columnas.length >= 4 && columnas[3].trim() !== "") {
+                    gestionMat = columnas[3].trim();
+                }
+
+                const paletaIndex = semestreMat % 3; 
+                const colorAsignado = paletas[paletaIndex][contadoresColor[paletaIndex] % paletas[paletaIndex].length];
+                contadoresColor[paletaIndex]++;
+
+                let listaHorarios = [];
+                const bloques = horariosRaw.split('|');
+                
+                bloques.forEach(bloque => {
+                    bloque = bloque.trim();
+                    if (bloque) {
+                        let separador = bloque.split(' ');
+                        if (separador.length >= 2) {
+                            listaHorarios.push({
+                                dia: separador[0].trim(),
+                                hora: normalizarHora(separador[1].trim())
+                            });
+                        }
+                    }
+                });
+
+                materias.push({
+                    id: i,
+                    nombre: nombreMat,
+                    semestre: semestreMat,
+                    color: colorAsignado,
+                    horarios: listaHorarios,
+                    gestion: gestionMat // Guardamos la gestión en memoria
+                });
+            }
+            aplicarFiltro(); // Llama a dibujar la barra la primera vez
+        }
+
+        function aplicarFiltro() {
+            // Lee qué botón está marcado (I, II o Todo)
+            const filtroSeleccionado = document.querySelector('input[name="filtroGestion"]:checked').value;
+            generarSidebar(filtroSeleccionado);
+        }
+
+        function generarSidebar(filtro) {
+            const contenedor = document.getElementById('sidebar-materias');
+            contenedor.innerHTML = ''; // Limpia la barra lateral antes de redibujar
+            
+            let porSemestre = {};
+            materias.forEach(mat => {
+                // LÓGICA DE FILTRADO: Si el filtro es Todo, o coincide con la gestión, o la materia es "Ambas"
+                const gestionNormalizada = mat.gestion.toLowerCase();
+                if (filtro === 'Todo' || mat.gestion === filtro || gestionNormalizada === 'ambas') {
+                    if (!porSemestre[mat.semestre]) porSemestre[mat.semestre] = [];
+                    porSemestre[mat.semestre].push(mat);
+                }
+            });
+
+            const semestresOrdenados = Object.keys(porSemestre).sort((a, b) => parseInt(a) - parseInt(b));
+
+            semestresOrdenados.forEach(sem => {
+                const divSem = document.createElement('div');
+                divSem.innerHTML = `<h3 class="semestre-title">Semestre ${sem}</h3>`;
+                
+                porSemestre[sem].forEach(mat => {
+                    // Mantenemos el checkbox marcado si el usuario ya lo había seleccionado antes de cambiar el filtro
+                    const yaEstabaMarcado = document.querySelector(`input[value="${mat.id}"]`)?.checked ? 'checked' : '';
+
+                    const divMat = document.createElement('div');
+                    divMat.className = 'materia-group';
+                    divMat.style.borderLeft = `5px solid ${mat.color}`;
+                    
+                    divMat.innerHTML = `
+                        <label class="grupo-label">
+                            <input type="checkbox" value="${mat.id}" onchange="actualizarCalendario()" ${yaEstabaMarcado}>
+                            ${mat.nombre}
+                        </label>
+                    `;
+                    divSem.appendChild(divMat);
+                });
+                contenedor.appendChild(divSem);
+            });
+            
+            // Refrescar el calendario por si desapareció alguna materia que estaba marcada
+            actualizarCalendario();
+        }
+
+        function actualizarCalendario() {
+            const filas = document.querySelectorAll('#tabla-horarios tr');
+            filas.forEach(fila => {
+                const celdas = fila.querySelectorAll('td');
+                for (let i = 1; i < celdas.length; i++) {
+                    celdas[i].innerHTML = '';
+                    celdas[i].removeAttribute('style'); 
+                }
+            });
+
+            const checkboxes = document.querySelectorAll('#sidebar-materias input[type="checkbox"]:checked');
+            
+            checkboxes.forEach(chk => {
+                const matId = parseInt(chk.value);
+                const mat = materias.find(m => m.id === matId);
+
+                mat.horarios.forEach(clase => {
+                    const filaTarget = document.querySelector(`#tabla-horarios tr[data-hora="${clase.hora}"]`);
+                    if (filaTarget) {
+                        const columnaIndex = diasIndex[clase.dia];
+                        const celdaTarget = filaTarget.children[columnaIndex];
+                        
+                        if (celdaTarget) {
+                            const bloque = document.createElement('div');
+                            bloque.className = 'clase-bloque';
+                            bloque.style.backgroundColor = mat.color;
+                            bloque.innerHTML = mat.nombre;
+
+                            if (celdaTarget.children.length > 0) {
+                                celdaTarget.style.display = 'flex';
+                                celdaTarget.style.flexDirection = 'row'; 
+                                celdaTarget.style.gap = '2px';
+                                celdaTarget.style.padding = '2px';
+                                
+                                celdaTarget.style.backgroundColor = '#ffebee';
+                                celdaTarget.style.border = '2px solid #ef5350';
+
+                                Array.from(celdaTarget.children).forEach(hijo => {
+                                    hijo.style.flex = '1'; 
+                                    hijo.style.fontSize = '9px'; 
+                                    hijo.style.padding = '2px';
+                                });
+                                
+                                bloque.style.flex = '1';
+                                bloque.style.fontSize = '9px';
+                                bloque.style.padding = '2px';
+                            }
+                            celdaTarget.appendChild(bloque);
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
